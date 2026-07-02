@@ -71,53 +71,6 @@ export default function ContactForm() {
     } else {
       setErrorMessage("");
     }
-
-    try {
-      // Prepare payload for Lambda endpoint
-      const payload = {
-        campaignId: "WEB0001",
-        name: formData.fullName,
-        phoneNumber: formData.phone,
-        companyName: formData.companyName,
-        email: formData.email,
-        linkedinUrl: formData.linkedinUrl,
-        websiteUrl: formData.websiteUrl,
-        status: "Lead",
-      };
-
-      // Send to Lambda endpoint
-      const response = await fetch(
-        "https://ik3hj6ypg8.execute-api.us-east-2.amazonaws.com/create-web-leads",
-        {
-          method: "POST",
-          headers: { "Content-Type": "application/json" },
-          body: JSON.stringify(payload),
-        }
-      );
-
-      if (response.ok) {
-        resetForm();
-
-        // Show success popup notification
-        setPopupVisible(true);
-
-        // Hide popup automatically after 3 seconds
-        setTimeout(() => setPopupVisible(false), 3000);
-      } else {
-        setErrorMessage(
-          "There was an error submitting your form. Please try again."
-        );
-        setPopupVisible(true);
-        setTimeout(() => setPopupVisible(false), 3000);
-      }
-    } catch (error) {
-      console.error("Error submitting the form:", error);
-      setErrorMessage(
-        "There was an error submitting your form. Please try again."
-      );
-      setPopupVisible(true);
-      setTimeout(() => setPopupVisible(false), 3000);
-    }
   };
 
   return (

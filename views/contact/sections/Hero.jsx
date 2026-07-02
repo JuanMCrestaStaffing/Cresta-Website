@@ -67,28 +67,6 @@ export default function Hero() {
       setErrorMessage("");
     }
 
-    try {
-      // Proceed with your fetch request
-      const response = await fetch("/api/contact", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify(formData),
-      });
-
-      if (response.ok) {
-        resetForm();
-
-        // Show the popup notification
-        setPopupVisible(true);
-
-        // Hide popup automatically after 3 seconds
-        setTimeout(() => setPopupVisible(false), 3000);
-      } else {
-        console.error("Error uploading file.");
-      }
-    } catch (error) {
-      console.error("Error submitting the form:", error);
-    }
   };
 
   return (
