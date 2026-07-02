@@ -44,7 +44,6 @@ export default function Hero() {
       message: "",
     });
     setTermsAccepted(false);
-    // Reset native form inputs if needed
     formRef.current.reset();
   };
 
@@ -67,6 +66,42 @@ export default function Hero() {
       setErrorMessage("");
     }
 
+    try {
+      // Preparamos los datos para Web3Forms
+      const payload = {
+        access_key: "ef6505a5-b68c-4861-a9be-34b3a0b4049d",
+        name: formData.fullName,
+        company: formData.companyName,
+        phone: formData.phone,
+        email: formData.email,
+        message: formData.message,
+      };
+
+      // Enviamos la petición asíncrona
+      const response = await fetch("https://api.web3forms.com/submit", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(payload),
+      });
+
+      const result = await response.json();
+
+      if (result.success) {
+        setErrorMessage("");
+        resetForm();
+        setPopupVisible(true);
+        setTimeout(() => setPopupVisible(false), 3000);
+      } else {
+        setErrorMessage("There was an error submitting your form. Please try again.");
+        setPopupVisible(true);
+        setTimeout(() => setPopupVisible(false), 3000);
+      }
+    } catch (error) {
+      console.error("Error submitting the form:", error);
+      setErrorMessage("There was an error submitting your form. Please try again.");
+      setPopupVisible(true);
+      setTimeout(() => setPopupVisible(false), 3000);
+    }
   };
 
   return (
@@ -122,20 +157,15 @@ export default function Hero() {
           </p>
         </div>
 
-        <form
-          ref={formRef}
-          onSubmit={handleSubmit}
-          className={styles.contact__form}
-          action="https://api.web3forms.com/submit" method="POST"
-        >
+        {/* Conectamos el onSubmit con nuestra función inteligente */}
+        <form ref={formRef} className={styles.contact__form} onSubmit={handleSubmit}>
           <div className={styles.contact__formGroup}>
-            <input type="hidden" name="access_key" value="ef6505a5-b68c-4861-a9be-34b3a0b4049d"/>
-            
             <label htmlFor="fullName">Full name</label>
             <input
               type="text"
               id="fullName"
               name="fullName"
+              value={formData.fullName}
               onChange={handleChange}
               required
             />
@@ -147,6 +177,7 @@ export default function Hero() {
               type="text"
               id="companyName"
               name="companyName"
+              value={formData.companyName}
               onChange={handleChange}
               required
             />
@@ -158,6 +189,7 @@ export default function Hero() {
               type="tel"
               id="phone"
               name="phone"
+              value={formData.phone}
               onChange={handleChange}
               required
             />
@@ -169,6 +201,7 @@ export default function Hero() {
               type="email"
               id="email"
               name="email"
+              value={formData.email}
               onChange={handleChange}
               required
             />
@@ -180,6 +213,7 @@ export default function Hero() {
               id="message"
               rows={2}
               name="message"
+              value={formData.message}
               onChange={handleChange}
               required
             ></textarea>
@@ -192,7 +226,7 @@ export default function Hero() {
                 id="terms"
                 name="terms"
                 onChange={handleChange}
-              />
+                required />
               <label htmlFor="terms">I agree to the Privacy Policy</label>
             </div>
 

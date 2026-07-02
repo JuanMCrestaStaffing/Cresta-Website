@@ -25,7 +25,6 @@ export default function ContactForm() {
   const [popupVisible, setPopupVisible] = useState(false);
   const formRef = useRef(null);
 
-  // Regular expression for a valid email address.
   const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
   const handleChange = (e) => {
@@ -37,7 +36,6 @@ export default function ContactForm() {
     }
   };
 
-  // Clear the form and reset the state variables
   const resetForm = () => {
     setFormData({
       fullName: "",
@@ -49,27 +47,61 @@ export default function ContactForm() {
       websiteUrl: "",
     });
     setTermsAccepted(false);
-    // Reset native form inputs if needed
     formRef.current.reset();
   };
 
   const handleSubmit = async (e) => {
     e.preventDefault();
 
-    // Trigger the native HTML validation
     if (!formRef.current.checkValidity()) {
       formRef.current.reportValidity();
       return;
     }
 
-    // Check the email with our custom validation
     if (!emailRegex.test(formData.email)) {
       setErrorMessage("Please enter a valid email address.");
       setPopupVisible(true);
       setTimeout(() => setPopupVisible(false), 3000);
       return;
-    } else {
-      setErrorMessage("");
+    }
+
+    try {
+      // Preparamos los datos EXACTAMENTE como los pide Web3Forms
+      const payload = {
+        access_key: "ef6505a5-b68c-4861-a9be-34b3a0b4049d",
+        name: formData.fullName,
+        company: formData.companyName,
+        phone: formData.phone,
+        email: formData.email,
+        message: formData.message,
+        linkedin: formData.linkedinUrl,
+        website: formData.websiteUrl,
+      };
+
+      // Enviamos directamente a Web3Forms
+      const response = await fetch("https://api.web3forms.com/submit", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(payload),
+      });
+
+      const result = await response.json();
+
+      if (result.success) {
+        setErrorMessage("");
+        resetForm();
+        setPopupVisible(true);
+        setTimeout(() => setPopupVisible(false), 3000);
+      } else {
+        setErrorMessage("There was an error submitting your form. Please try again.");
+        setPopupVisible(true);
+        setTimeout(() => setPopupVisible(false), 3000);
+      }
+    } catch (error) {
+      console.error("Error submitting the form:", error);
+      setErrorMessage("There was an error submitting your form. Please try again.");
+      setPopupVisible(true);
+      setTimeout(() => setPopupVisible(false), 3000);
     }
   };
 
@@ -81,20 +113,14 @@ export default function ContactForm() {
         <div className={styles.contact__text}>
           <h5 className={styles.contact__title}>Get in touch with us</h5>
           <p className={styles.contact__description}>
-            Our dedicated team is here to provide you with the best service and
-            support.
+            Our dedicated team is here to provide you with the best service and support.
           </p>
         </div>
 
-        <form
-          ref={formRef}
-          className={styles.contact__form}
-          onSubmit={handleSubmit}
-          action="https://api.web3forms.com/submit" method="POST"
-        >
+        {/* Quitamos los atributos action/method redundantes porque ahora fetch hace el trabajo */}
+        <form ref={formRef} className={styles.contact__form} onSubmit={handleSubmit}>
           
           <div className={styles.contact__formGroup}>
-            <input type="hidden" name="access_key" value="ef6505a5-b68c-4861-a9be-34b3a0b4049d"/>
             <label htmlFor="fullName">Full name</label>
             <input
               type="text"
@@ -193,9 +219,7 @@ export default function ContactForm() {
             <Button
               variant="secondary"
               type="submit"
-              style={{
-                fontSize: isMobile ? "0.75rem" : "1.125rem",
-              }}
+              style={{ fontSize: isMobile ? "0.75rem" : "1.125rem" }}
               disabled={!termsAccepted}
             >
               Submit
