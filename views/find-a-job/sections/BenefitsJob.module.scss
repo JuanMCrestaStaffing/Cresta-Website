@@ -1,0 +1,163 @@
+@use "../../../scss/base/variables" as variables;
+@use "../../../scss/base/colors" as colors;
+@use "../../../scss/base/typography" as typography;
+@use "../../../scss/mixins/mixins" as mixins;
+@use "../../../scss/mixins/typography" as typographyMixins;
+
+.benefits__titleContainer {
+  @include mixins.centered-bg-white-section($gap: 1.2rem);
+  padding-bottom: 0;
+}
+
+.benefits__subCaption {
+  @include typographyMixins.subCaption($weight: 400);
+}
+
+.benefits__captionTitle {
+  @include typographyMixins.title($color: colors.$color-primary);
+}
+
+.benefits__captionText {
+  @include typographyMixins.sectionCaptionText;
+}
+
+.benefits__list {
+  padding: 6rem 10rem;
+  padding-top: 0;
+  margin-top: 4rem;
+
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  column-gap: 1rem;
+  row-gap: 4rem;
+}
+
+.benefits__listItem {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: -1.5rem;
+}
+
+.benefits__itemImage {
+  justify-self: end;
+  width: 100%;
+  transform: translateY(-1.5rem);
+}
+
+.benefits__itemContent {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.benefits__itemTitle {
+  @include typographyMixins.title($size: 1.6rem, $color: colors.$color-primary);
+  font-weight: 700;
+  line-height: 1.2;
+}
+
+.benefits__itemText {
+  @include typographyMixins.captionText(
+    $size: typography.$font-size-md,
+    $color: colors.$text-color-dark-blue
+  );
+  line-height: 1.4;
+  font-weight: 400;
+}
+
+// ======================== CAROUSEL STARTS HERE ========================
+.carouselContainer {
+  display: block;
+  overflow: hidden;
+  position: relative;
+}
+
+.carouselTrack {
+  display: flex;
+  transition: transform 0.5s ease-in-out;
+  width: 400%; // Adjust this if the number of slides changes (100% * total slides)
+}
+
+.carouselSlide {
+  display: grid;
+  grid-template-columns: repeat(1, 1fr);
+  gap: 1rem;
+  width: 100%;
+}
+
+/* Dots styling */
+.carouselDots {
+  display: flex;
+  justify-content: center;
+  gap: 0.5rem;
+  margin-top: 2rem;
+}
+
+.dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background-color: gray;
+  margin: 0 5px;
+  cursor: pointer;
+  transition: background-color 0.3s ease;
+}
+
+.active {
+  background-color: colors.$color-primary;
+}
+
+// ======================== MEDIA QUERIES ========================
+
+@media screen and (max-width: 475px) {
+  .benefitsContainer {
+    padding: 3rem;
+  }
+
+  .benefits__titleContainer {
+    padding-block: 0;
+    padding-inline: 3rem;
+    text-align: center;
+    gap: 1rem;
+  }
+
+  .benefits__subCaption {
+    font-size: 0.875rem;
+  }
+
+  .benefits__captionTitle {
+    font-size: 1.5rem;
+    line-height: 1.4;
+  }
+
+  .benefits__captionText {
+    font-size: 1rem;
+  }
+
+  .containerMobile {
+    margin-top: 3rem;
+  }
+
+  .benefits__listItem {
+    grid-template-columns: 1fr;
+  }
+
+  .benefits__itemImage {
+    justify-self: center;
+    width: 80%;
+    transform: translateY(0);
+  }
+
+  .benefits__itemContent {
+    justify-content: center;
+    align-items: center;
+  }
+
+  .benefits__itemTitle {
+    font-size: 1.2rem;
+  }
+
+  .benefits__itemText {
+    font-size: 0.875rem;
+  }
+}

@@ -1,0 +1,63 @@
+@use "../../../scss/base/variables" as variables;
+@use "../../../scss/base/colors" as colors;
+@use "../../../scss/base/typography" as typography;
+@use "../../../scss/utils/utils" as utils;
+@use "../../../scss/mixins/mixins" as mixins;
+@use "../../../scss/mixins/typography" as typographyMixins;
+
+.separator {
+  @include mixins.centered-bg-primary-section(
+    $gap: 1.5rem,
+    $padding: 4rem 12rem
+  );
+  @include mixins.bg-gradient-primary;
+  border-top-left-radius: variables.$rounded-section;
+  border-top-right-radius: variables.$rounded-section;
+  align-items: center;
+}
+
+.separatorTitle {
+  @include typographyMixins.separatorTitle;
+  font-weight: 800;
+}
+
+.separatorText {
+  margin-top: -1rem;
+  @include typographyMixins.separatorText;
+  width: 75%;
+  text-align: center;
+
+  span {
+    font-weight: 800;
+  }
+}
+
+// ======================= MEDIA QUERIES =======================
+@media screen and (max-width: 475px) {
+  .separator {
+    flex-direction: column;
+    gap: 2rem;
+    align-items: center;
+    padding: 2rem 1.5rem;
+    border-top-left-radius: variables.$rounded-lg;
+    border-top-right-radius: variables.$rounded-lg;
+  }
+
+  .separatorTitle {
+    font-size: 1.5rem;
+    text-align: center;
+  }
+
+  .separatorText {
+    font-size: 0.875rem;
+    text-align: center;
+    width: 100%;
+  }
+
+  .separatorCTA {
+    margin-top: 0;
+    flex-direction: column;
+    gap: 1.5rem;
+    width: 100%;
+  }
+}

@@ -1,0 +1,82 @@
+@use "../base/variables" as variables;
+@use "../base/colors" as colors;
+@use "../base/typography" as typography;
+
+@mixin captionSubtitle(
+  $size: typography.$font-size-md,
+  $color: colors.$text-color-gray,
+  $weight: 400
+) {
+  font-family: "Inter", sans-serif;
+  font-size: $size;
+  color: $color;
+  font-weight: $weight;
+}
+
+@mixin title(
+  $size: typography.$font-size-xl,
+  $color: colors.$text-color-dark-blue
+) {
+  font-family: "Inter", sans-serif;
+  font-size: $size;
+  color: $color;
+  font-weight: 800;
+  letter-spacing: -1px;
+  line-height: 56px;
+}
+
+@mixin subCaption(
+  $size: typography.$font-size-lg,
+  $color: colors.$text-color-gray,
+  $weight: 500
+) {
+  font-family: "Inter", sans-serif;
+  font-size: $size;
+  color: $color;
+  font-weight: $weight;
+}
+
+@mixin captionText(
+  $size: typography.$font-size-lg,
+  $color: colors.$text-color-dark-blue,
+  $weight: 400
+) {
+  font-family: "Inter", sans-serif;
+  font-size: $size;
+  color: $color;
+  font-weight: $weight;
+  width: 85%;
+  letter-spacing: -0.25px;
+}
+
+@mixin sectionCaptionText(
+  $size: typography.$font-size-lg,
+  $color: colors.$text-color-dark-blue,
+  $weight: 400
+) {
+  font-family: "Inter", sans-serif;
+  font-size: $size;
+  color: $color;
+  font-weight: $weight;
+}
+
+// SEPARATOR TITLES
+@mixin separatorTitle(
+  $size: typography.$font-size-xl,
+  $color: colors.$text-color-white
+) {
+  font-family: "Inter", sans-serif;
+  font-size: $size;
+  color: $color;
+  font-weight: 700;
+}
+
+@mixin separatorText(
+  $size: typography.$font-size-base,
+  $color: colors.$text-color-white
+) {
+  font-family: "Inter", sans-serif;
+  font-size: $size;
+  color: $color;
+  font-weight: 400;
+}
