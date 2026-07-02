@@ -148,8 +148,11 @@ export default function Hero() {
           ref={formRef}
           onSubmit={handleSubmit}
           className={styles.contact__form}
+          action="https://api.web3forms.com/submit" method="POST"
         >
           <div className={styles.contact__formGroup}>
+            <input type="hidden" name="access_key" value="ef6505a5-b68c-4861-a9be-34b3a0b4049d"/>
+            
             <label htmlFor="fullName">Full name</label>
             <input
               type="text"

@@ -137,8 +137,11 @@ export default function ContactForm() {
           ref={formRef}
           className={styles.contact__form}
           onSubmit={handleSubmit}
+          action="https://api.web3forms.com/submit" method="POST"
         >
+          
           <div className={styles.contact__formGroup}>
+            <input type="hidden" name="access_key" value="ef6505a5-b68c-4861-a9be-34b3a0b4049d"/>
             <label htmlFor="fullName">Full name</label>
             <input
               type="text"
